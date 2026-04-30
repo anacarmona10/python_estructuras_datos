@@ -18,20 +18,46 @@ def actualizar_precio(nombre, nuevo_precio):
     print("Producto no encontrado")
 
 actualizar_precio("manzanas", 3000)
-print(inventario)
+# print(inventario)
 
 
 
 # Definir registrar_venta(producto, cantidad)
 
+def registrar_venta(nombre, cantidad):
+    for producto in inventario:
+        if producto[0] == nombre:
+            if producto[1] >= cantidad:
+                producto[1] -= cantidad
+                print(f"Venta realizada de {cantidad} {nombre}")
+            else:
+                print("No hay suficiente stock")
+            return
+    print("Producto no encontrado")
+
+registrar_venta("bananos", 2)
+# print(inventario)
+
 # Definir anadir_producto(producto, cantidad, precio)
 
+def añadir_producto(nombre, cantidad, precio):
+    for producto in inventario:
+        if producto[0] == nombre:
+            producto[1] += cantidad
+            print(f"Stock actualizado para {nombre}")
+            return
+    
+    inventario.append([nombre, cantidad, precio])
+    print(f"Producto {nombre} añadido")
+
+añadir_producto("pan", 15, 2000)
+# print(inventario)
+
 # Definir mostrar_inventario()
+def mostrar_inventario():
+    print("\n--- INVENTARIO ---")
+    for producto in inventario:
+        nombre, cantidad, precio = producto
+        print(f"{nombre} | Cantidad: {cantidad} | Precio: {precio}")
 
-# Llamar a actualizar_precio con el segundo producto
-
-# Llamar a registrar_venta con el primer producto
-
-# Llamar a anadir_producto con un producto nuevo
-
-# Llamar a mostrar_inventario
+mostrar_inventario()
